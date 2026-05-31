@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="好未来AI开放平台，依托多年教育行业经验与海量行业数据优势，深耕教育领域人工智能技术创新，为广大教育行业伙伴提供领先的AI能力与解决方案，助力教育智能化发展">
+  <meta property="og:title" content="九章大模型(MathGPT)">
+  <title>九章大模型(MathGPT)</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <form id="loginForm" class="login-panel" autocomplete="off">
+      <div class="login-logo">M</div>
+      <h1>九章大模型(MathGPT)</h1>
+      <div class="login-field">
+        <label for="usernameInput">用户名</label>
+        <input id="usernameInput" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="login-field">
+        <label for="passwordInput">密码</label>
+        <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="login-submit" type="submit">登录</button>
+      <p id="loginError" class="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="appView" class="gpt-box hidden">
+    <aside class="side">
+      <div class="side-top">
+        <div class="brand-mark" aria-label="MathGPT">M</div>
+        <div class="side-divider"></div>
+        <button class="nav-btn active" type="button" data-view="home" title="首页">
+          <span class="nav-icon chat-icon"></span>
+          <span>首页</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="assistant" title="助手">
+          <span class="nav-icon assistant-icon"></span>
+          <span>助手</span>
+        </button>
+      </div>
+      <div class="side-bottom">
+        <button class="lang-switch" type="button" title="语言切换">中</button>
+        <button id="logoutBtn" class="user-badge" type="button" title="退出登录">付</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="history-panel" aria-label="历史会话">
+        <div class="history-top">
+          <button id="newChatBtn" class="new-chat" type="button">
+            <span class="plus-icon"></span>
+            <span>新建会话</span>
+          </button>
+          <button id="collapseBtn" class="collapse-btn" type="button" title="收起历史栏"></button>
+        </div>
+        <div class="history-divider"></div>
+        <div class="history-list">
+          <div class="history-group-title">近7日</div>
+          <button class="history-item active" type="button" data-prompt="证明sqrt 2是无理数">
+            <span>证明sqrt 2是无理数</span>
+            <span class="history-actions">
+              <i class="edit-dot"></i>
+              <i class="delete-dot"></i>
+            </span>
+          </button>
+          <button class="history-item" type="button" data-prompt="求解一元二次方程 x^2-5x+6=0">
+            <span>求解一元二次方程</span>
+            <span class="history-actions">
+              <i class="edit-dot"></i>
+              <i class="delete-dot"></i>
+            </span>
+          </button>
+          <button class="history-item" type="button" data-prompt="讲解勾股定理的证明思路">
+            <span>讲解勾股定理</span>
+            <span class="history-actions">
+              <i class="edit-dot"></i>
+              <i class="delete-dot"></i>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section id="chatView" class="chat-view">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <section class="input-box">
+          <div class="input-inner">
+            <button id="clearBtn" class="tool-btn clear-btn" type="button" title="清空输入"></button>
+            <div class="editor-wrap">
+              <textarea id="promptInput" rows="1" placeholder="请输入问题或粘贴、拖放图片至输入框，换行可通过&quot;shift+回车&quot;或&quot;⇧+回车&quot;"></textarea>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="mode-buttons">
+              <button id="thinkBtn" class="mode-btn" type="button">
+                <span class="small-icon brain-icon"></span>
+                深度思考(R1)
+              </button>
+              <button id="searchBtn" class="mode-btn" type="button">
+                <span class="small-icon search-icon"></span>
+                联网搜索
+              </button>
+            </div>
+            <label class="upload-btn" title="上传图片">
+              <input type="file" hidden>
+              <span class="upload-icon"></span>
+            </label>
+            <button id="sendBtn" class="send-btn disabled" type="button" aria-label="发送"></button>
+            <button id="randomBtn" class="random-btn" type="button">随机来一题</button>
+          </div>
+        </section>
+        <div class="tip-top">内容由AI生成，仅供参考</div>
+        <ul class="site-info">
+          <li><a href="https://playground.xes1v1.cn/protocol/modelProtocol" target="_blank" rel="noopener noreferrer">模型协议</a></li>
+          <li>|&nbsp;<a href="https://playground.xes1v1.cn/protocol/privacyProtocol" target="_blank" rel="noopener noreferrer">隐私政策</a>&nbsp;|</li>
+          <li>模型名称：好未来MathGPT大模型</li>
+          <li>|</li>
+          <li>网信办生成式人工智能服务备案号：Beijing-MathGPT-20231016</li>
+        </ul>
+      </section>
+
+      <section id="assistantView" class="assistant-center hidden">
+        <h1>助手中心</h1>
+        <div class="assistant-tabs">
+          <button class="tab active" type="button">最近上新</button>
+          <button class="tab" type="button">数学</button>
+          <button class="tab" type="button">语文</button>
+          <button class="tab" type="button">英语</button>
+          <button class="tab" type="button">通用</button>
+        </div>
+        <div class="assistant-list">
+          <h2>最近上新</h2>
+          <h2>数学</h2>
+          <h2>语文</h2>
+          <h2>英语</h2>
+          <h2>通用</h2>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="watermark" aria-hidden="true"></div>
+  <script defer src="./app.js"></script>
+</body>
+</html>
