@@ -15,7 +15,7 @@ html {
 
 body {
   color: #1a1a1a;
-  background: #fff;
+  background: #f4f8f7;
   font-family: "PingFang SC", "Microsoft YaHei", Avenir, -apple-system,
     BlinkMacSystemFont, "Segoe UI", "Hiragino Sans GB", "Helvetica Neue",
     Helvetica, Arial, sans-serif;
@@ -55,7 +55,7 @@ ul {
   width: 100vw;
   height: 100vh;
   display: flex;
-  background: #fff;
+  background: #f4f8f7;
 }
 
 .login-view {
@@ -153,13 +153,14 @@ ul {
   width: 60px;
   flex: 0 0 60px;
   height: 100%;
-  background: #070707;
-  color: #fff;
+  background: #eef5f3;
+  color: #33514b;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   z-index: 5;
+  border-right: 1px solid #dbe7e3;
 }
 
 .side-top,
@@ -191,7 +192,7 @@ ul {
   width: 28px;
   height: 1px;
   margin: 14px 0 12px;
-  background: rgba(255, 255, 255, 0.22);
+  background: #cdded8;
 }
 
 .nav-btn {
@@ -203,13 +204,14 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.72);
+  color: #67827b;
   font-size: 12px;
 }
 
 .nav-btn:hover,
 .nav-btn.active {
-  color: #fff;
+  color: #1d4f45;
+  background: rgba(12, 215, 166, 0.12);
 }
 
 .nav-icon {
@@ -275,13 +277,14 @@ ul {
 }
 
 .lang-switch {
-  color: #cfcfcf;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #5f7a73;
+  border: 1px solid #c8d9d4;
+  background: #f7fbfa;
 }
 
 .user-badge {
-  color: #111;
-  background: #fff;
+  color: #1d4f45;
+  background: #dff4ee;
 }
 
 .main-content {
@@ -296,8 +299,8 @@ ul {
   width: 240px;
   flex: 0 0 240px;
   height: 100%;
-  background: #f7f7f7;
-  border-right: 1px solid #ececec;
+  background: #f8fbfa;
+  border-right: 1px solid #e3ece9;
   display: flex;
   flex-direction: column;
   padding: 18px 14px;
@@ -330,8 +333,8 @@ ul {
   flex: 1;
   height: 42px;
   border-radius: 8px;
-  background: #111;
-  color: #fff;
+  background: #dff4ee;
+  color: #1d4f45;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -341,7 +344,7 @@ ul {
 }
 
 .new-chat:hover {
-  background: #222;
+  background: #cdeee4;
 }
 
 .plus-icon {
@@ -509,7 +512,7 @@ ul {
   flex: 1;
   height: 100%;
   position: relative;
-  background: #fff;
+  background: #fcfefd;
   overflow: hidden;
 }
 
@@ -535,7 +538,7 @@ ul {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #0cd7a6;
+  background: #7fd8c2;
   color: #fff;
   display: flex;
   align-items: center;
@@ -546,14 +549,14 @@ ul {
 
 .message.user .avatar {
   order: 2;
-  background: #111;
+  background: #9dcfc3;
 }
 
 .bubble {
   max-width: min(680px, 72vw);
   padding: 13px 15px;
   border-radius: 8px;
-  background: #f7f7f7;
+  background: #f1f7f5;
   color: #222;
   line-height: 1.72;
   word-break: break-word;
@@ -562,8 +565,8 @@ ul {
 }
 
 .message.user .bubble {
-  background: #0cd7a6;
-  color: #fff;
+  background: #d8f3ec;
+  color: #18473e;
 }
 
 .message.assistant .bubble {
@@ -602,22 +605,22 @@ ul {
 
 .markdown-body blockquote {
   padding-left: 12px;
-  border-left: 3px solid #d7d7d7;
+  border-left: 3px solid #bfd8d0;
   color: #555;
 }
 
 .markdown-body pre {
   padding: 12px 14px;
   border-radius: 6px;
-  background: #111;
-  color: #f4f4f4;
+  background: #e8f0ed;
+  color: #24423b;
   overflow-x: auto;
 }
 
 .markdown-body code {
   padding: 0.12em 0.38em;
   border-radius: 4px;
-  background: rgba(17, 17, 17, 0.08);
+  background: rgba(29, 79, 69, 0.08);
   font-family: Consolas, "SFMono-Regular", Monaco, monospace;
   font-size: 0.92em;
 }
@@ -670,7 +673,7 @@ ul {
   z-index: 2;
   min-height: 122px;
   padding: 10px 0 0;
-  background: #fff;
+  background: #f4f8f7;
 }
 
 .input-box::before {
@@ -681,7 +684,7 @@ ul {
   top: -52px;
   height: 52px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
+  background: linear-gradient(180deg, rgba(244, 248, 247, 0), #f4f8f7);
 }
 
 .input-inner {
@@ -690,11 +693,11 @@ ul {
   min-height: 62px;
   margin: 0 auto;
   padding: 10px 14px;
-  border: 2px solid #292929;
+  border: 1px solid #cfe0db;
   border-radius: 14px;
   display: flex;
   align-items: flex-start;
-  background: #fff;
+  background: #fbfdfc;
 }
 
 .tool-btn {
@@ -786,15 +789,15 @@ ul {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #000;
-  background: #f9f9f9;
-  border: 1px solid #f9f9f9;
+  color: #35554e;
+  background: #f2f8f6;
+  border: 1px solid #d8e6e2;
   font-size: 13px;
 }
 
 .mode-btn:hover {
-  border-color: #e1e1e1;
-  background: #ececec;
+  border-color: #c9ddd7;
+  background: #e7f2ef;
 }
 
 .mode-btn.active {
@@ -899,13 +902,13 @@ ul {
   width: 55px;
   height: 36px;
   border-radius: 45px;
-  background: #0cd7a6;
+  background: #78d5be;
   position: relative;
   flex: 0 0 55px;
 }
 
 .send-btn:hover {
-  background: linear-gradient(87.9deg, #0cd7a6 1.24%, #9af89f 96.74%);
+  background: linear-gradient(87.9deg, #78d5be 1.24%, #b8eee0 96.74%);
 }
 
 .send-btn.disabled {
@@ -920,7 +923,7 @@ ul {
   top: 10px;
   width: 17px;
   height: 17px;
-  background: #fff;
+  background: #1d4f45;
   clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 56%, 58% 50%, 22% 44%);
 }
 
@@ -928,14 +931,14 @@ ul {
   width: 96px;
   height: 36px;
   border-radius: 45px;
-  background: #0cd7a6;
-  color: #fff;
+  background: #dff4ee;
+  color: #1d4f45;
   font-size: 15px;
   flex: 0 0 96px;
 }
 
 .random-btn:hover {
-  background: linear-gradient(87.9deg, #0cd7a6 1.24%, #9af89f 96.74%);
+  background: linear-gradient(87.9deg, #dff4ee 1.24%, #bfeadc 96.74%);
 }
 
 .tip-top {
@@ -981,7 +984,7 @@ ul {
   height: 100%;
   overflow-y: auto;
   padding: 58px 70px;
-  background: #fff;
+  background: #fcfefd;
 }
 
 .assistant-center h1 {
@@ -1006,8 +1009,8 @@ ul {
 }
 
 .tab.active {
-  background: #0cd7a6;
-  color: #fff;
+  background: #dff4ee;
+  color: #1d4f45;
 }
 
 .assistant-list h2 {
